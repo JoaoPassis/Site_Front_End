@@ -1,0 +1,419 @@
+body {
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden; 
+}
+
+
+#cabecalho {
+    width: 100%;
+    background-color: #161b22;
+    border-bottom: 2px solid #00d4ff;
+    padding-bottom: 20px;
+    z-index: 10; /* Garante que o menu fique sobre o banner se necessário */
+    position: relative;
+}
+
+#logotipo {
+    width: 340px;
+    height: auto;
+    position: relative;
+    left: 50%;
+    margin-left: -170px;
+    text-align: center;
+    padding-top: 20px;
+}
+
+#titulo-logo {
+    color: #00d4ff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+    font-size: 42px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+#navegacao {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.lista-menu {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+}
+
+.lista-menu li {
+    display: inline-block;
+}
+
+.lista-menu li a {
+    text-decoration: none;
+    color: #8b949e;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    padding: 10px 20px;
+    transition: 0.3s;
+}
+
+.lista-menu li a:hover, #pagina-atual {
+    color: #ffffff;
+    border-bottom: 2px solid #00d4ff;
+}
+
+
+.container-banner {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid #30363d;
+}
+
+.slider {
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0; 
+    animation: animacaoSlider 24s infinite; 
+}
+
+
+.slide:nth-child(1) {
+    background-image: linear-gradient(to bottom, rgba(13,17,23,0.3), rgba(13,17,23,0.8)),
+                      url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1600&auto=format&fit=crop');
+    animation-delay: 0s;
+}
+
+.slide:nth-child(2) {
+    background-image: linear-gradient(to bottom, rgba(13,17,23,0.3), rgba(13,17,23,0.8)),
+                      url('https://images.unsplash.com/photo-1621259182978-fbf93132d53d?q=80&w=1600&auto=format&fit=crop');
+    animation-delay: 6s; /* Começa após o primeiro */
+}
+
+.slide:nth-child(3) {
+    background-image: linear-gradient(to bottom, rgba(13,17,23,0.3), rgba(13,17,23,0.8)),
+                      url('https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?q=80&w=1600&auto=format&fit=crop');
+    animation-delay: 12s;
+}
+
+.slide:nth-child(4) {
+    background-image: linear-gradient(to bottom, rgba(13,17,23,0.3), rgba(13,17,23,0.8)),
+                      url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=1600&auto=format&fit=crop');
+    animation-delay: 18s;
+}
+
+
+.conteudo-banner {
+    position: absolute;
+    bottom: 50px;
+    left: 5%;
+    z-index: 5;
+    max-width: 500px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.conteudo-banner h2 {
+    color: #ffffff;
+    font-size: 36px;
+    text-transform: uppercase;
+    margin: 0 0 10px 0;
+}
+
+.conteudo-banner p {
+    color: #00d4ff;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+@keyframes animacaoSlider {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    4% {
+        opacity: 1; 
+    }
+    21% {
+        opacity: 1;
+    }
+    25% {
+        opacity: 0; 
+        transform: scale(1.1); 
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+/* ========================================= */
+
+
+#conteudo-principal {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto; 
+    flex: 1;
+}
+
+#titulo-secao {
+    color: #ffffff;
+    text-align: left;
+    margin: 0 0 30px 0;
+    text-transform: uppercase;
+    border-left: 5px solid #00d4ff;
+    padding-left: 15px;
+    font-size: 24px;
+}
+
+
+.container-produtos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.card-produto {
+    background-color: #161b22;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    width: calc(33.33% - 17px); 
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.card-produto:hover {
+    transform: translateY(-8px);
+    border-color: #00d4ff;
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.1);
+}
+
+.container-imagem {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #0d1117;
+}
+
+.card-produto img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.nome-produto {
+    font-weight: bold;
+    color: #f0f6fc;
+    font-size: 16px;
+    margin: 0 0 10px 0;
+    min-height: 40px;
+}
+
+.valor-produto {
+    color: #00d4ff;
+    font-weight: bold;
+    font-size: 22px;
+    margin: auto 0 0 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+
+#botao-contato {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+}
+
+#caixa-texto-contato {
+    background-color: #00d4ff;
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-right: -25px;
+    padding-right: 35px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#caixa-texto-contato a {
+    color: #000;
+    text-decoration: none;
+}
+
+#caixa-texto-contato h4, #caixa-texto-contato h5 { margin: 0; }
+
+#botao-contato img {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    border: 3px solid #00d4ff;
+    position: relative;
+}
+
+
+
+@media (max-width: 1024px) {
+    .card-produto {
+        width: calc(50% - 13px);
+    }
+    .container-banner { height: 350px; } /* Banner menor em tablets */
+}
+
+@media (max-width: 768px) {
+    #conteudo-principal { width: 95%; margin-top: 20px; }
+
+    #titulo-logo { font-size: 30px; }
+    #logotipo { width: 250px; margin-left: -125px; }
+    
+    /* Banner Responsivo */
+    .container-banner { height: 250px; }
+    .conteudo-banner { bottom: 20px; left: 15px;}
+    .conteudo-banner h2 { font-size: 24px; }
+    .conteudo-banner p { font-size: 14px; }
+
+    .card-produto {
+        width: 100%;
+    }
+
+    #caixa-texto-contato h5 { display: none; }
+    #caixa-texto-contato { padding-right: 20px; margin-right: -15px;}
+}
+
+#rodape {
+    background-color: #161b22;
+    border-top: 2px solid #30363d;
+    padding: 50px 0 20px 0;
+    margin-top: 50px;
+}
+
+.container-rodape {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.coluna-rodape {
+    flex: 1;
+    min-width: 200px;
+}
+
+.coluna-rodape h3 {
+    color: #00d4ff;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.coluna-rodape ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.coluna-rodape ul li {
+    margin-bottom: 12px;
+}
+
+.coluna-rodape ul li a {
+    color: #8b949e;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.coluna-rodape ul li a:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+.icones-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.icones-footer img {
+    width: 24px;
+    filter: grayscale(1) invert(1); 
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.icones-footer img:hover {
+    opacity: 1;
+    filter: none; 
+}
+
+
+.copyright {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid #30363d;
+    margin-top: 40px;
+    padding-top: 20px;
+    color: #484f58;
+    font-size: 12px;
+}
+
+
+@media (max-width: 768px) {
+    .container-rodape {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .coluna-rodape h3::after {
+        content: "";
+        display: block;
+        width: 30px;
+        height: 2px;
+        background: #00d4ff;
+        margin: 10px auto;
+    }
+
+    .icones-footer {
+        justify-content: center;
+    }
+}
